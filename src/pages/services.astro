@@ -7,7 +7,7 @@ import { site, services } from "../data/site";
   <header class="page-head">
     <div class="wrap">
       <h1>Dental services</h1>
-      <p class="lede">Everything we do in the office, and what each visit is like. Not sure what you need? Describe it in the appointment form and we'll book the right time.</p>
+      <p class="lede">Everything we do at the practice, and what each appointment is like. Not sure what you need? Describe it in the appointment form and we'll book the right time.</p>
       <nav class="jump" aria-label="Services on this page">
         {services.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
       </nav>

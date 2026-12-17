@@ -3,11 +3,11 @@ import Base from "../layouts/Base.astro";
 import { site, newPatients as np } from "../data/site";
 ---
 
-<Base title="New patients" description="Your first visit, forms, insurance we work with, payment options and our membership plan for people without insurance.">
+<Base title="New patients" description="Your first appointment, forms, NHS charges, payment options and our plan for private patients.">
   <header class="page-head">
     <div class="wrap">
       <h1>New patients</h1>
-      <p class="lede">Welcome. Here's how your first visit works, what to bring, and how paying works with or without insurance.</p>
+      <p class="lede">Welcome. Here's how your first appointment works, what to bring, and what it costs on the NHS or privately.</p>
     </div>
   </header>
   <section class="section">
@@ -37,7 +37,7 @@ import { site, newPatients as np } from "../data/site";
   <section class="section ins">
     <div class="wrap two">
       <div>
-        <h2 class="h">Insurance we work with</h2>
+        <h2 class="h">NHS charges</h2>
         <p class="muted">{np.insuranceNote}</p>
         <ul class="plans">{np.insurance.map((p) => <li>{p}</li>)}</ul>
       </div>

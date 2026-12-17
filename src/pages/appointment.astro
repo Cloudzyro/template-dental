@@ -5,11 +5,11 @@ import { site, appointmentForm as af } from "../data/site";
 const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
 ---
 
-<Base title="Request an appointment" description="Request a dental appointment at Linden Family Dental. We confirm by phone or text within one business day.">
+<Base title="Request an appointment" description={`Request a dental appointment at ${site.name}. We confirm by phone or text within one working day.`}>
   <header class="page-head">
     <div class="wrap">
       <h1>Request an appointment</h1>
-      <p class="lede">Tell us what suits you and we'll call or text to confirm a time within one business day. This is a request, not a booking.</p>
+      <p class="lede">Tell us what suits you and we'll call or text to confirm a time within one working day. This is a request, not a booking.</p>
     </div>
   </header>
   <section class="section">
@@ -17,11 +17,11 @@ const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
       <Form
         subject={`Appointment request for ${site.name}`}
         button="Send request"
-        success="Thank you. We'll be in touch within one business day to confirm a time."
+        success="Thank you. We'll be in touch within one working day to confirm a time."
         note="Please don't include medical details here. We'll ask about your health privately at your visit."
       >
         <fieldset>
-          <legend>Have you been to our office before?</legend>
+          <legend>Have you been to our practice before?</legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="patient" value="New patient" required />New patient</label>
             <label class="choice"><input type="radio" name="patient" value="Existing patient" />Existing patient</label>
@@ -46,7 +46,7 @@ const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
           <legend>Times that work</legend>
           <div class="choices">{af.times.map((t) => <label class="choice"><input type="checkbox" name="times" value={t} />{t}</label>)}</div>
         </fieldset>
-        <label class="field"><span>Insurance provider <small>(optional)</small></span><input name="insurance" /></label>
+        <label class="field"><span>NHS or private <small>(optional)</small></span><select name="nhs_or_private"><option>Not sure</option><option>NHS</option><option>Private</option></select></label>
       </Form>
       <aside>
         <div class="card em">
@@ -55,7 +55,7 @@ const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
           <a class="btn btn-primary" href={tel(site.emergencyPhone)}>Call {site.emergencyPhone}</a>
         </div>
         <div class="card">
-          <h2>Office hours</h2>
+          <h2>Opening hours</h2>
           <dl>{site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>
         </div>
       </aside>

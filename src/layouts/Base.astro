@@ -24,7 +24,6 @@ const schema = {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
     addressLocality: site.address.city,
-    addressRegion: site.address.region,
     postalCode: site.address.postal,
   },
 };
@@ -38,7 +37,7 @@ const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,7 +97,7 @@ const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
       <div class="wrap cols">
         <div>
           <p class="fname">{site.name}</p>
-          <p class="muted">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+          <p class="muted">{site.address.street}<br />{site.address.city} {site.address.postal}</p>
           <p class="muted"><a href={tel(site.phone)}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
           <p class="muted">{emergency.after}</p>
         </div>
